@@ -1,0 +1,60 @@
+# Dependencies
+/node_modules
+/vendor
+
+# Laravel environment & secrets (keep .env.example tracked when you add it)
+.env
+.env.*
+!.env.example
+.phpunit.result.cache
+.phpunit.cache
+
+# Laravel Mix
+/public/hot
+/public/storage
+
+# Application keys
+/storage/*.key
+
+# Composer private auth
+auth.json
+
+# Homestead / Docker local overrides
+Homestead.json
+Homestead.yaml
+docker-compose.override.yml
+
+# NPM / Yarn
+npm-debug.log
+yarn-error.log
+.pnpm-debug.log
+
+# OS
+.DS_Store
+.DS_Store?
+._*
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Editors & IDEs
+.idea/
+*.iml
+*.sublime-project
+*.sublime-workspace
+.fleet/
+*.swp
+*.swo
+*~
+
+# Testing & tooling
+coverage/
+.php-cs-fixer.cache
+
+# Log files at project root
+*.log
+
+# Uncomment if you compile front-end only in CI and do not commit build output
+# /public/js
+# /public/css
+# /public/mix-manifest.json

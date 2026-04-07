@@ -1,0 +1,21 @@
+
+@media only screen and (max-width: 400px) {
+
+	div#pills-tabContent {
+	    width: 336px;
+	}
+	.cstm-input-width {
+	    
+	    border: 1px solid #eaeafe;
+	}
+	.procedure{
+		margin-right:0px !important;
+	}
+	.btn-procedure{
+		margin-bottom:10px;
+	}
+
+	.bs-exampletwo .tt-menu {
+		width: 100% !important;
+	}
+}

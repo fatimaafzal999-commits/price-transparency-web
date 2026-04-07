@@ -1,0 +1,215 @@
+@font-face {
+  font-family: "Roboto-Bold";
+  src: url("../fonts/Roboto-Bold.woff2") format("woff2"),
+    url("../fonts/Roboto-Bold.woff") format("woff");
+  font-weight: bold;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Roboto-Regular";
+  src: url("../fonts/Roboto-Regular.woff2") format("woff2"),
+    url("../fonts/Roboto-Regular.woff") format("woff");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+.header-section {
+  background-color: #36246b;
+  padding: 10px 0px 0px;
+}
+.logo img {
+  width: 135px;
+  height: 35px;
+}
+.project-name img {
+  width: 337px;
+  height: 25px;
+}
+.nav-links li {
+  display: inline-block;
+  margin-right: 20px;
+}
+.nav-links li a {
+  font-family: Roboto-Regular, sans-serif;
+  font-size: 16px;
+  color: #fff;
+  text-decoration: none;
+}
+.nav-links li a img {
+  width: 25px;
+  height: 25px;
+  margin-right: 5px;
+}
+.search-section {
+  background-color: #d1d3d4;
+  padding: 50px 0px;
+}
+.search-section .medical-care h2 {
+  font-family: Roboto-Bold;
+  color: #36246b;
+  font-size: 34px;
+}
+.search-section .medical-care p {
+  font-size: 19px;
+  font-family: Roboto-Regular, sans-serif;
+  color: #808285;
+}
+.search-section .medical-care p a {
+  color: #808285;
+  text-decoration: underline;
+}
+.search-doc-procedure {
+  position: relative;
+}
+.search-doc-procedure input {
+  height: 58px;
+  border-radius: 40px;
+  text-align: end;
+  padding-right: 50px;
+  font-family: Roboto-Regular, sans-serif;
+  font-size: 20px;
+}
+.search-doc-procedure input:focus {
+  outline: 0px;
+  box-shadow: none;
+  border: 1px solid #ced4da;
+}
+.location-field input {
+  height: 58px;
+  border-radius: 40px;
+  text-align: end;
+  padding-right: 20px;
+  font-family: Roboto-Regular, sans-serif;
+  font-size: 20px;
+}
+.location-field input:focus {
+  outline: 0px;
+  box-shadow: none;
+  border: 1px solid #ced4da;
+}
+.search-icon {
+  width: 20px;
+  position: absolute;
+  top: 34%;
+  right: 4%;
+}
+.btn-purple {
+  background-color: #36246b;
+  color: #fff;
+  font-family: Roboto-Regular, sans-serif;
+  font-size: 20px;
+  border-radius: 40px;
+  height: 58px;
+}
+.btn-purple:hover {
+  color: #fff;
+}
+.btn-search {
+  padding: 0px 23px;
+}
+.progress{
+    transform:rotate(180deg);
+    -ms-transform:rotate(180deg); /* IE 9 */
+    -moz-transform:rotate(180deg); /* Firefox */
+    -webkit-transform:rotate(180deg); /* Safari and Chrome */
+    -o-transform:rotate(180deg);
+    background-image: linear-gradient(
+        to left,
+        #8dc63f,
+        #fff33b,
+        #fdc70c,
+        #f3903f,
+        #e93e3a,
+        #ec008c,
+        #662d91
+      );
+      border-radius: 0px;
+      height: 10px;
+}
+.progress-bar-color{
+    background-color: #D1D3D4;
+    height: 10px;
+}
+
+.radio-item {
+  display: inline-block;
+  position: relative;
+  padding: 0 6px;
+}
+
+.radio-item input[type="radio"] {
+  display: none;
+}
+
+.radio-item label {
+  color: #36246B;
+  font-family: Roboto-Regular, sans-serif;
+  font-size: 20px;
+}
+
+.radio-item label:before {
+  content: " ";
+  display: inline-block;
+  position: relative;
+  top: 5px;
+  margin: 0 5px 0 0;
+  width: 19px;
+  height: 19px;
+  border-radius: 11px;
+  border: 2px solid #36246b;
+  background-color: transparent;
+}
+
+.radio-item input[type="radio"]:checked + label:after {
+    border-radius: 11px;
+    width: 10px;
+    height: 10px;
+    position: absolute;
+    top: 12px;
+    left: 10.5px;
+    content: " ";
+    display: block;
+    background: #36246b;
+}
+.doctor-radio{
+    left: -17px;
+}
+.procedure-description{
+    border: 2px solid #808285;
+    border-radius: 15px;
+    padding: 25px;
+}
+.procedure-description p{
+    font-family: Roboto-Regular, sans-serif;
+    font-size: 19px;
+    color: #808285;
+}
+.procedure-description p a{
+    font-family: Roboto-Regular, sans-serif;
+    font-size: 19px;
+    color: #808285;
+    text-decoration: underline;
+}
+.footer-links ul li{
+    display: inline-block;
+}
+.footer-links ul li a{
+    font-family: Roboto-Regular, sans-serif;
+    font-size: 18px;
+    color: #808285;
+    margin-right: 15px;
+    text-decoration: none;
+}
+.footer-links ul li a.active{
+    color: #36246B;
+}
+.copyright-text p{
+    font-family: Roboto-Regular, sans-serif;
+    font-size: 16px;
+    color: #808285;
+}
+.footer-section{
+    padding-top: 50px;
+}

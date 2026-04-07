@@ -1,0 +1,69 @@
+definitions:
+  caches:
+    sonar: ~/.sonar/cache
+  services:
+    docker:
+      memory: 2048
+  steps:
+    - step: &build
+        name: Build Docker
+        services:
+          - docker
+        script:
+          - export TAG=pull-request-${BITBUCKET_PR_ID}.${BITBUCKET_BUILD_NUMBER}
+          - export AWS_ACCESS_KEY_ID=${DEV_AWS_ACCESS_KEY_ID}
+          - export AWS_SECRET_ACCESS_KEY=${DEV_AWS_SECRET_ACCESS_KEY}
+          - curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o "awscliv2.zip"
+          - unzip awscliv2.zip
+          - ./aws/install
+          - /usr/local/bin/aws ecr get-login-password --region ${DEV_AWS_REGION} | docker login --username AWS --password-stdin ${DEV_AWS_ACCOUNT_ID}.dkr.ecr.${DEV_AWS_REGION}.amazonaws.com
+          - docker build -t pt_frontend:${TAG} .
+
+    - step: &build-publish-tag
+        name: Build Docker, Publish to ECR and tag repo
+        services:
+          - docker
+        script:
+          - export TAG=${BITBUCKET_BRANCH//\//-}-$(date +"%Y.%m.%d").${BITBUCKET_BUILD_NUMBER}
+          - export AWS_ACCESS_KEY_ID=${DEV_AWS_ACCESS_KEY_ID}
+          - export AWS_SECRET_ACCESS_KEY=${DEV_AWS_SECRET_ACCESS_KEY}
+          - curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o "awscliv2.zip"
+          - unzip awscliv2.zip
+          - ./aws/install
+          - aws ecr get-login-password --region ${DEV_AWS_REGION} | docker login --username AWS --password-stdin ${DEV_AWS_ACCOUNT_ID}.dkr.ecr.${DEV_AWS_REGION}.amazonaws.com
+          - docker build -t pt_frontend:${TAG} .
+          # use the pipe to push to AWS ECR
+          - pipe: atlassian/aws-ecr-push-image:1.2.2
+            variables:
+              AWS_ACCESS_KEY_ID: $DEV_AWS_ACCESS_KEY_ID
+              AWS_SECRET_ACCESS_KEY: $DEV_AWS_SECRET_ACCESS_KEY
+              AWS_DEFAULT_REGION: ${DEV_AWS_REGION}
+              IMAGE_NAME: pt_frontend:${TAG}
+              TAGS: '${TAG}'
+          - git tag ${TAG}
+          - git push origin --tags
+
+    - step: &sonar-scan
+        caches:
+          - sonar
+        name: SonarCloud Scan & Quality Gate
+        clone:
+          depth: full
+        script:
+          - pipe: sonarsource/sonarcloud-scan:1.2.0
+            variables:
+              SONAR_SCANNER_OPTS: -Xmx2048m
+          - pipe: sonarsource/sonarcloud-quality-gate:0.1.4
+
+pipelines:
+  pull-requests:
+    '**': # this runs as default for any branch not elsewhere defined
+      - parallel:
+          - step: *build
+          - step: *sonar-scan
+
+  branches:
+    master: # this runs when change are merged into this branch
+      - parallel:
+          - step: *build-publish-tag
+          - step: *sonar-scan
